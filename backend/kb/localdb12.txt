@@ -1,0 +1,102 @@
+# Cyber7 Knowledge Base (KB)
+# Last Updated: 2025-08-20
+# Maintained by: Emmanuel Asili Asamoah
+# Version: 2.0
+# Description: Curated information on major cybersecurity frameworks for the Cyber7 RAG agent.
+
+## ============================================================
+## Framework: NIST Cybersecurity Framework (CSF) 2.0
+## ============================================================
+
+### Function: GOVERN
+Description: The GOVERN function provides a comprehensive understanding of how an organization manages cybersecurity risk. It is the core of the CSF, integrating security into the overall enterprise risk management strategy.
+Key Activities:
+- Risk Management Strategy (GV.RM): Establish and communicate the organization's cybersecurity risk management strategy, processes, and risk tolerance.
+- Cybersecurity Supply Chain Risk Management (C-SCRM) (GV.SC): Identify, assess, and manage risks associated with external partners, suppliers, and services. This includes contractual requirements and vendor security assessments.
+- Roles and Responsibilities (GV.RR): Establish and communicate clear cybersecurity roles, responsibilities, and authorities across the organization.
+
+### Function: IDENTIFY
+Description: The IDENTIFY function is used to understand the organization's current cybersecurity risk landscape. This includes identifying assets, threats, and vulnerabilities.
+Detection Guidance:
+- Asset Management (ID.AM): Maintain a comprehensive inventory of all hardware, software, and data assets. Use automated discovery tools and a Configuration Management Database (CMDB).
+- Vulnerability Management (ID.RA-9): Continuously perform vulnerability scans using tools like Nessus, Qualys, or OpenVAS to identify CVEs. Prioritize patching based on the VEM (Vulnerability Exploitability eXchange) and EPSS (Exploit Prediction Scoring System).
+
+### Function: PROTECT
+Description: The PROTECT function outlines safeguards to prevent or limit the impact of cybersecurity events.
+Mitigation Strategies:
+- Identity Management and Access Control (PR.AA): Implement the Principle of Least Privilege. Enforce strong Multi-Factor Authentication (MFA) using FIDO2 or TOTP, especially for remote access and privileged accounts.
+- Data Encryption (PR.DS-1): Encrypt data at rest using AES-256 and in transit using TLS 1.3. Manage encryption keys securely using a Hardware Security Module (HSM) or a Key Management Service (KMS).
+
+### Function: RESPOND
+Description: The RESPOND function details the activities required to take action once a cybersecurity incident has been detected.
+Incident Response Playbook:
+- Communication (RS.CO): Maintain a clear communication plan. Internal stakeholders (IT, legal, management) and external parties (customers, regulators, law enforcement) should have pre-defined communication channels and templates.
+- Analysis (RS.AN): Triage alerts from SIEM, EDR, and other sources. Analyze artifacts (e.g., malware samples, log files, memory dumps) to determine the scope, impact, and root cause of the incident.
+- Mitigation (RS.MI): Contain the incident by isolating affected systems from the network. Eradicate the threat by removing malicious files and persistence mechanisms.
+
+## ============================================================
+## Framework: MITRE ATT&CK for Enterprise (v15)
+## ============================================================
+
+### Tactic: Initial Access (TA0001)
+Description: Techniques used by adversaries to gain an initial foothold within a network.
+- Phishing (T1566): Adversaries send emails with malicious attachments or links to trick users.
+  - Detection: Use email security gateways with attachment sandboxing and URL rewriting. Monitor for employees visiting newly registered domains.
+  - Mitigation: Conduct regular user awareness training with phishing simulations. Implement DMARC, DKIM, and SPF to prevent email spoofing.
+
+### Tactic: Credential Access (TA0006)
+Description: Techniques for stealing account names and passwords.
+- OS Credential Dumping: LSASS Memory (T1003.001): Adversaries dump credentials from the LSASS process memory on Windows.
+  - Detection: Monitor for suspicious processes accessing lsass.exe (e.g., Mimikatz, procdump). EDR tools should alert on this behavior.
+  - Mitigation: Enable Windows Defender Credential Guard. Restrict administrative privileges.
+
+### Tactic: Command and Control (TA0011)
+Description: Techniques adversaries use to communicate with compromised systems within a target network.
+- Application Layer Protocol (T1071): Adversaries use common protocols like HTTP/HTTPS or DNS to blend C2 traffic with legitimate network traffic.
+  - Detection: Monitor for anomalous DNS queries (e.g., high frequency, long domain names). Use TLS/SSL inspection to analyze encrypted C2 traffic patterns (e.g., JA3/JA3S fingerprinting).
+  - Mitigation: Implement egress filtering to block traffic to known malicious IPs and domains. Use a forward proxy to control and inspect outbound web traffic.
+
+## ============================================================
+## Framework: OWASP Top 10 2021
+## ============================================================
+
+### A01:2021 - Broken Access Control
+Description: Failures in enforcing restrictions on what authenticated users are allowed to do.
+Prevention:
+- Enforce a "deny-by-default" policy in all access control mechanisms.
+- Use centralized, reusable access control logic rather than implementing it in various places.
+- Implement robust API rate limiting to prevent automated enumeration of resources.
+- Log all access control failures and trigger alerts for repeated or suspicious attempts.
+
+### A05:2021 - Security Misconfiguration
+Description: Failing to implement all appropriate security hardening across the application stack, or improperly configuring permissions.
+Prevention:
+- Use a repeatable hardening process to create a secure, minimal baseline configuration for servers and applications.
+- Implement a vulnerability management process that includes scanning for misconfigurations, not just missing patches.
+- Use Infrastructure as Code (IaC) scanning tools (e.g., tfsec, Checkov) to detect misconfigurations before deployment.
+- Disable or remove unnecessary features, services, and accounts.
+
+## ============================================================
+## Framework: MITRE D3FEND
+## ============================================================
+
+### Purpose
+Description: MITRE D3FEND is a knowledge base of cybersecurity countermeasures. It serves as a defensive counterpart to the ATT&CK framework, cataloging techniques for detecting, containing, and mitigating adversary actions. It maps defensive techniques to offensive techniques in ATT&CK.
+
+### Defensive Technique: Decoy Credentials
+D3FEND ID: D3-DC
+Description: Intentionally placing fake credentials on an endpoint to deceive an adversary. When the adversary uses these credentials, it triggers a high-fidelity alert.
+Mapped ATT&CK Technique: T1003 (OS Credential Dumping)
+Implementation: Use specialized tools to create and monitor decoy user accounts, tokens, and SSH keys in locations where adversaries are likely to look (e.g., LSASS memory, config files).
+
+### Defensive Technique: Outbound Traffic Filtering
+D3FEND ID: D3-OTF
+Description: Implementing rules to block or restrict network traffic leaving the internal network for an external network.
+Mapped ATT&CK Technique: T1071 (Application Layer Protocol), T1571 (Non-Standard Port)
+Implementation: Configure firewalls and proxies with an egress policy that denies all outbound traffic by default and only allows connections to approved destinations on expected ports and protocols.
+
+### Defensive Technique: File Hashing
+D3FEND ID: D3-FH
+Description: Using cryptographic hashes to verify the integrity and identity of a file.
+Mapped ATT&CK Technique: T1036 (Masquerading), T1565.001 (Data Staged)
+Implementation: Maintain a baseline of known-good file hashes for critical system files. Use a File Integrity Monitoring (FIM) tool to alert on any unauthorized changes. Use hashes to check downloaded files against threat intelligence feeds.

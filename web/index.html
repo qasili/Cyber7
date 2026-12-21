@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyber7</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 5v9c0 7-5 12-12 14C9 28 4 23 4 16V7z' fill='%2322d3ee'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-mode="defense">
+<div id="gate" class="gate" hidden><div><h2>Session expired</h2><p>Close this window and relaunch Cyber7.</p></div></div>
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <div class="brand" title="Cyber7"><svg viewBox="0 0 32 32"><path d="M16 2l12 5v9c0 7-5 12-12 14C9 28 4 23 4 16V7z"/><text x="16" y="21" text-anchor="middle">7</text></svg></div>
+    <button class="nav on" data-page="console"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg><span>Console</span></button>
+    <button class="nav" data-page="tools"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg><span>Tools</span></button>
+    <button class="nav" data-page="findings"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Findings</span><i id="navCount" class="count" hidden></i></button>
+    <button class="nav" data-page="kb"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/></svg><span>Knowledge</span></button>
+    <button class="nav" data-page="models"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><span>Models</span></button>
+    <div class="grow"></div>
+    <div class="ver" id="ver"></div>
+  </nav>
+
+  <div class="main">
+    <header class="top">
+      <h1 id="title">Console</h1>
+      <div class="seg" id="modeSeg" role="group" aria-label="Mode"><button data-mode="defense" class="on">Defense</button><button data-mode="offense">Offense</button></div>
+      <div class="grow"></div>
+      <button class="chip" id="engineChip" title="Change engine"><i class="dot"></i><span id="engineTxt">…</span></button>
+      <span class="chip static" id="kbChip" title="Knowledge base chunks"></span>
+    </header>
+
+    <!-- ===================== Console ===================== -->
+    <section id="p-console" class="page on">
+      <div id="thread" class="thread"></div>
+      <div class="composer">
+        <div id="actions" class="actions"></div>
+        <textarea id="evidence" class="evidence" rows="5" placeholder="Evidence: logs, scan output, config, headers, encoded blobs…" hidden></textarea>
+        <div class="row">
+          <textarea id="msg" rows="2" placeholder="Ask, or paste something to analyse…"></textarea>
+          <button class="btn primary big" id="send">Send</button>
+        </div>
+        <div class="row small">
+          <button class="chip tog" id="evBtn">+ Evidence</button>
+          <button class="chip tog on" id="toolsTog" title="Run decoders, ATT&CK/CVE lookups and parsers automatically">Auto-tools</button>
+          <button class="chip tog on" id="kbTog" title="Retrieve from the knowledge base">Knowledge</button>
+          <div class="grow"></div>
+          <button class="chip" id="clear">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Tools ===================== -->
+    <section id="p-tools" class="page">
+      <div class="split">
+        <div id="toolList" class="toollist"></div>
+        <div id="toolPane" class="toolpane"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Findings ===================== -->
+    <section id="p-findings" class="page">
+      <div class="scroll">
+        <div class="card">
+          <h3>Engagement</h3>
+          <div class="grid3">
+            <label>Name<input id="wName" maxlength="200"></label>
+            <label>Client<input id="wClient" maxlength="200"></label>
+            <label>Tester<input id="wTester" maxlength="200"></label>
+          </div>
+          <label>Scope <span class="hint">one per line: CIDR, IP, host, *.domain</span><textarea id="wScope" rows="4" class="mono" placeholder="10.10.0.0/24&#10;app.example.com&#10;*.corp.example.com"></textarea></label>
+        </div>
+        <div class="bar">
+          <h3>Findings</h3><div class="grow"></div>
+          <button class="btn" id="expMd">Export .md</button><button class="btn" id="expHtml">Export .html</button><button class="btn primary" id="newFinding">New finding</button>
+        </div>
+        <div id="findList" class="findlist"></div>
+      </div>
+    </section>
+
+    <!-- ===================== Knowledge ===================== -->
+    <section id="p-kb" class="page">
+      <div class="scroll">
+        <div class="card">
+          <h3>Knowledge base <span id="kbStats" class="hint"></span></h3>
+          <div id="kbDrop" class="drop"><b>Drop .md / .txt files</b> or click to browse<input id="kbFile" type="file" multiple accept=".md,.txt,.log,.csv,.json,.yml,.yaml,.xml,.conf" hidden></div>
+          <div class="row"><label class="inline"><input type="checkbox" id="kbReplace" style="width:auto"> Replace my documents</label><div class="grow"></div><button class="btn danger" id="kbReset">Remove my documents</button></div>
+          <div id="kbMsg" class="msgline"></div>
+        </div>
+        <div class="card"><h3>Sources</h3><div id="kbSources"></div></div>
+        <div class="card" id="kbQuarWrap" hidden><h3>Quarantined <span class="hint">excluded from retrieval</span></h3><div id="kbQuar"></div></div>
+      </div>
+    </section>
+
+    <!-- ===================== Models ===================== -->
+    <section id="p-models" class="page">
+      <div class="scroll">
+        <div class="seg wide" id="engineSeg"><button data-engine="local">Local GGUF</button><button data-engine="online">Online API</button></div>
+
+        <div id="eLocal">
+          <div class="card">
+            <h3>Local model <span id="lmRuntime" class="badge"></span></h3>
+            <p id="lmInstall" class="warn" hidden></p>
+            <div id="lmDrop" class="drop"><b>Drop a .gguf file</b> or click to browse<input id="lmFile" type="file" accept=".gguf" hidden></div>
+            <div class="progress" id="lmProgWrap" hidden><i id="lmProg"></i></div>
+            <div id="lmUpMsg" class="msgline"></div>
+            <div class="row nowrap"><input id="lmPath" class="mono" placeholder="…or full path on this PC, e.g. C:\models\qwen2.5-3b-q4_k_m.gguf"><button class="btn" id="lmImport">Register</button></div>
+          </div>
+          <div class="card">
+            <h3>Engine <span id="enBadge" class="badge"></span></h3>
+            <div id="enInfo" class="sub"></div>
+            <div class="row nowrap"><input id="enPath" class="mono" placeholder="Path to llama-server.exe (file or folder)"><button class="btn" id="enSet">Set</button></div>
+            <div class="row nowrap"><input id="enUrl" class="mono" placeholder="Optional: URL of a llama.cpp .zip (blank = latest official CPU build)"><button class="btn" id="enInstall">Install engine</button></div>
+            <label class="inline"><input type="checkbox" id="enExt" style="width:auto"> Always use llama-server (skip the built-in engine)</label>
+            <div id="enMsg" class="msgline"></div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <label class="inline">Context <select id="lmCtx"><option>2048</option><option selected>4096</option><option>8192</option><option>16384</option><option>32768</option></select></label>
+              <label class="inline">Threads <input id="lmThreads" type="number" min="0" max="256" value="0" style="width:70px" title="0 = auto"></label>
+              <label class="inline">GPU layers <input id="lmGpu" type="number" min="-1" max="1000" value="0" style="width:70px" title="0 = CPU only"></label>
+            </div>
+            <ul id="lmList" class="items"></ul>
+            <div id="lmMsg" class="msgline"></div>
+            <pre id="lmTestOut" class="out" hidden></pre>
+          </div>
+        </div>
+
+        <div id="eOnline" hidden>
+          <div class="card">
+            <h3>Online provider</h3>
+            <div class="grid2">
+              <label>Provider<select id="oProvider"></select></label>
+              <label id="oModelRow">Model<span class="row nowrap"><input id="oModel" list="oModelList" autocomplete="off"><datalist id="oModelList"></datalist><button class="btn" id="oFetch">List</button></span></label>
+            </div>
+            <label id="oBaseRow">Base URL<input id="oBase" class="mono"></label>
+            <label id="oKeyRow">API key<span class="row nowrap"><input id="oKey" type="password" autocomplete="off" placeholder="stored in memory for this session"><button class="btn" id="oKeySave">Remember on this PC</button></span></label>
+            <div id="oMsg" class="msgline"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <label class="inline"><input type="checkbox" id="fbLocal" style="width:auto"> If the online provider fails, answer with my local model</label>
+            <div class="grow"></div>
+            <label class="inline">Temperature <input id="temp" type="number" min="0" max="1" step="0.1" value="0.2" style="width:70px"></label>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<div id="modal" class="modal" hidden><div class="dialog" id="dialog"></div></div>
+<script src="app.js"></script>
+</body>
+</html>

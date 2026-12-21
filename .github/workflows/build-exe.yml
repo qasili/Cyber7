@@ -1,0 +1,16 @@
+name: build-exe
+on: { workflow_dispatch: {}, push: { tags: ["v*"] } }
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r backend/requirements.txt pywebview pyinstaller pytest
+      - run: pip install llama-cpp-python --prefer-binary --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+        continue-on-error: true
+      - run: pyinstaller --noconfirm --clean cyber7.spec
+      - run: Compress-Archive -Path dist\Cyber7 -DestinationPath Cyber7-windows.zip
+      - uses: actions/upload-artifact@v4
+        with: { name: Cyber7-windows, path: Cyber7-windows.zip }

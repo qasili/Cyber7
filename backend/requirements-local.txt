@@ -1,0 +1,5 @@
+# Local GGUF runtime (optional; build_exe/run scripts install it)
+llama-cpp-python>=0.3.2
+# test-model generator only
+gguf>=0.10
+numpy
