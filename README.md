@@ -1,6 +1,6 @@
 # Cyber7 2.0: offensive and defensive security workbench
 
-A Offensive and defensive security workbench that runs entirely on your machine. Bring a local GGUF model for fully offline use, or an online API with automatic fallback to the local model. (Windows `.exe`)
+An Offensive and defensive security workbench that runs entirely on your machine. Bring a local GGUF model for fully offline use, or an online API with automatic fallback to the local model. (Windows `.exe`)
 
 ## Run it
 - **Windows exe:** run `build_exe.bat` (needs Python 3.12 from python.org). Output: `dist\Cyber7\Cyber7.exe`.
