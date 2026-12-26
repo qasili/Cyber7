@@ -1,6 +1,6 @@
-# Cyber7 2.0 — personal empirical security research workbench (archived)
+# Cyber7 2.0 — Offensive and defensive security workbench that runs entirely on your machine. 
 
-Cyber7 2.0 is a standalone, independently developed desktop security workbench created as part of personal empirical security research into local-first triage workflows, offline/fallback language-model execution, prompt-injection/secret masking, and scoped assessment tooling. 
+Cyber7 2.0 is a standalone, independently developed desktop security workbench created as part of personal empirical security research into local-first triage workflows, offline/fallback language-model execution, prompt-injection/secret masking, and scoped assessment tooling.
 
 Designed to run locally on a single workstation as a Windows `.exe` or from source, Cyber7 pairs defense and offense playbooks with offline-capable GGUF inference and automatic fallback from online APIs to local models. It was built for controlled, authorised experimentation and should only be used against targets for which the operator has explicit permission.
 
