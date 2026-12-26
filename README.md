@@ -1,14 +1,14 @@
 # Cyber7 2.0 — personal empirical security research workbench (archived)
 
-Cyber7 2.0 is a standalone, independently developed desktop security workbench created as part of empirical security research into local-first triage workflows, offline/fallback language-model execution, prompt-injection/secret masking, and scoped assessment tooling. 
+Cyber7 2.0 is a standalone, independently developed desktop security workbench created as part of personal empirical security research into local-first triage workflows, offline/fallback language-model execution, prompt-injection/secret masking, and scoped assessment tooling. 
 
-Designed to run locally on a single workstation, Cyber7 pairs defense and offense playbooks with offline-capable GGUF inference and automatic fallback from online APIs to local models. It was built for controlled, authorised experimentation and should only be used against targets for which the operator has explicit permission.
+Designed to run locally on a single workstation as a Windows `.exe` or from source, Cyber7 pairs defense and offense playbooks with offline-capable GGUF inference and automatic fallback from online APIs to local models. It was built for controlled, authorised experimentation and should only be used against targets for which the operator has explicit permission.
 
 > **Research, archive, and responsible-use notice:** Cyber7 2.0 is an archived personal research artefact, not an actively patched product, not a blanket authorisation to test systems, and not a guarantee that every assessment action is safe or appropriate. Use it only within a documented scope and with the required approvals. Preserve scope checks and authorisation gates, review actions before execution, and comply with applicable law, organisational policy, and the terms governing each target.
 
 ## Provenance and status
 
-Cyber7 was authored independently as an empirical research workbench. Empirical notes, tool outputs, and evaluation records from this codebase should be treated as point-in-time records of the 2.0 implementation.
+Cyber7 was authored independently as an empirical research workbench rather than forked from or derived from an upstream security distribution. Empirical notes, tool outputs, and evaluation records from this codebase should be treated as point-in-time records of the 2.0 implementation.
 
 Third-party libraries, datasets, and models used alongside Cyber7 remain governed by their respective licences and notices. Review `LICENSE` and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) before reusing or redistributing any component.
 
